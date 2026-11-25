@@ -112,12 +112,18 @@ svg {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start;
   padding: 30px 32px 32px;
   background: var(--card); border: 1px solid var(--card-line); border-radius: 18px;
-  box-shadow: none;
-  transition: box-shadow .35s ease, border-color .35s ease;
+  --tone: var(--accent);
+  transition: border-color .2s ease;
   animation: rise .4s cubic-bezier(.2, .7, .2, 1) both;
 }
+.work[data-type="project"] { --tone: var(--project); }
+.year > h2 { transition: color .2s ease; }
+.year > h2 .mo { transition: opacity .2s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .work:hover { box-shadow: var(--card-shadow-hover); border-color: var(--line-strong); }
+  /* 카드는 움직이지 않음: 테두리가 종류 색으로 바뀌고, 왼쪽 날짜가 같이 밝아짐 */
+  .work:hover { border-color: color-mix(in srgb, var(--tone) 55%, var(--card-line)); }
+  .year:has(.work:hover) > h2 { color: var(--text); }
+  .year:has(.work:hover) > h2 .mo { opacity: 1; }
 }
 .work.has-image { grid-template-columns: minmax(0, 1fr) 232px; }
 
