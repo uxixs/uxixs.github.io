@@ -38,6 +38,18 @@ images/      미리보기 이미지
 - 비워 둔 항목(`""`)은 화면에 나오지 않습니다. 이미지가 없어도 됩니다.
 - `venue: "과제 연구 보고서"` 처럼 한 줄을 더 적으면 종류 옆에 작게 표시됩니다. (선택)
 - paper와 project가 둘 다 있으면 위쪽에 종류별 필터가 생깁니다.
+- 프로그램이라면 `screenshots`에 화면 캡처를 넣어 주세요. 상세 페이지에 "화면" 칸이 생기고, `image`를 비워 두면 첫 캡처가 목록 카드 미리보기로도 쓰입니다.
+
+```js
+screenshots: [
+  { src: "images/nextday-predict.png", caption: "오늘 예측 탭" },
+  { src: "images/nextday-backtest.png", caption: "포트폴리오 백테스트" },
+],
+```
+
+## 첫 화면 소개와 링크
+
+`data.js` 맨 위의 `intro`(제목 아래 한두 문장)와 `links`(GitHub 등)를 고치면 됩니다. 비우면 화면에서 사라집니다.
 
 ## 올리기
 

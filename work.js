@@ -7,7 +7,7 @@
   const fileName = (p) => String(p || "").split("/").pop();
   const filesOf = (w) => Array.isArray(w.files) ? w.files.filter((f) => f && f.path)
     : (w.file ? [{ label: "", path: w.file }] : []);
-  const TYPE = { paper: ["Paper", "Papers", "논문"], project: ["Project", "Projects", "프로젝트"] };
+  const TYPE = { paper: ["논문", "논문", "논문"], project: ["프로젝트", "프로젝트", "프로젝트"] };
 
   const ICON = {
     paper: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 1.75H9L12.5 5.25v8.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-11a.75.75 0 0 1 .75-.75Z"/><path d="M9 2v3.25h3.25M6 8.5h4M6 11h4"/></svg>',
@@ -19,6 +19,7 @@
     arrow: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>',
     up: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3.5M4 7.5l4-4 4 4"/></svg>',
     chat: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 3.75a1 1 0 0 1 1-1h8.5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H7l-3 2.5v-2.5h-.25a1 1 0 0 1-1-1v-6Z"/></svg>',
+    image: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.25" y="3" width="11.5" height="10" rx="1.5"/><circle cx="5.75" cy="6.5" r="1.1"/><path d="m2.5 11.75 3.25-3 2.5 2.25 2-1.75 3.25 2.75"/></svg>',
     list: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></svg>',
   };
 
@@ -51,14 +52,19 @@
   const hasKoAbs = !!w.abstract, hasEnAbs = !!w.abstract_en;
   let absLang = isEn(cur) && hasEnAbs ? "en" : (hasKoAbs ? "ko" : "en");
 
+  // 화면 캡처: [{ src, caption }] 또는 ["경로"]
+  const shots = (Array.isArray(w.screenshots) ? w.screenshots : [])
+    .map((x) => (typeof x === "string" ? { src: x, caption: "" } : x))
+    .filter((x) => x && x.src);
+
   const paras = (s) => String(s || "").split(/\n\s*\n/).map((p) => `<p>${Tex.html(p.trim(), esc)}</p>`).join("");
   const chips = (arr) => (arr || []).filter(Boolean).map((k) => `<li>${esc(k)}</li>`).join("");
 
   const dlBtns = [...pdfs, ...others].map((f) =>
     `<a class="btn" href="${esc(f.path)}" download="${esc(fileName(f.path))}">${ICON.down}<span>다운로드${f.label ? ` <span class="lang">${esc(f.label)}</span>` : ""}</span></a>`).join("");
   const extBtns = [
-    w.link && `<a class="btn" href="${esc(w.link)}" target="_blank" rel="noopener">${w.type === "paper" ? "Link" : "Demo"}${ICON.arrow}</a>`,
-    w.code && `<a class="btn" href="${esc(w.code)}" target="_blank" rel="noopener">Code${ICON.arrow}</a>`,
+    w.link && `<a class="btn" href="${esc(w.link)}" target="_blank" rel="noopener">${w.type === "paper" ? "링크" : "데모"}${ICON.arrow}</a>`,
+    w.code && `<a class="btn" href="${esc(w.code)}" target="_blank" rel="noopener">코드${ICON.arrow}</a>`,
   ].filter(Boolean).join("");
 
   const rows = [
@@ -85,6 +91,7 @@
       ${w.subtitle ? `<p class="d-en"><span>${esc(w.subtitle)}</span>${w.subheading_en ? `<br><span class="d-en-sub">${esc(w.subheading_en)}</span>` : ""}</p>` : ""}
       <div class="d-actions">
         ${cur ? `<a class="btn primary" href="#read">${ICON.book}<span>본문 보기</span></a>` : ""}
+        ${shots.length ? `<a class="btn${cur ? "" : " primary"}" href="#shots">${ICON.image}<span>화면 보기</span></a>` : ""}
         ${dlBtns}${extBtns}
         ${S.comments ? `<a class="btn" href="#comments">${ICON.chat}<span>댓글</span></a>` : ""}
         <button type="button" class="btn" id="copy">${ICON.link}<span>링크 복사</span></button>
@@ -102,6 +109,14 @@
         <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       </aside>
     </div>
+
+    ${shots.length ? `<section class="d-shots" id="shots"><div class="d-wrap">
+      <div class="d-h"><h2>화면</h2></div>
+      <div class="d-shot-grid">${shots.map((x) => `<figure>
+        <a href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="${esc(x.caption || w.title + " 화면")}" loading="lazy"></a>
+        ${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ""}
+      </figure>`).join("")}</div>
+    </div></section>` : ""}
 
     ${cur ? `<section class="d-read" id="read">
       <div class="d-bar"><div class="d-bar-in">
@@ -124,7 +139,7 @@
     </section>` : ""}
 
     ${S.comments ? `<section class="d-comments" id="comments"><div class="d-wrap">
-      <div class="d-h"><h2>댓글</h2><a class="d-cm-manage" id="cm-manage" href="#" target="_blank" rel="noopener" hidden>수정·삭제는 GitHub에서${ICON.arrow}</a></div>
+      <div class="d-h"><h2>댓글 <span class="d-cm-count" id="cm-count"></span></h2><a class="d-cm-manage" id="cm-manage" href="#" target="_blank" rel="noopener" hidden>수정·삭제는 GitHub에서${ICON.arrow}</a></div>
       <div class="giscus"><p class="d-cm-note">댓글을 불러오는 중…</p></div>
     </div></section>` : ""}
   `;
@@ -160,7 +175,7 @@
     if (!C || !box) return;
     const dark = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : { matches: false };
     // 사이트 색에 맞춘 테마 (giscus-light.css / giscus-dark.css)
-    const theme = () => new URL(`giscus-${dark.matches ? "dark" : "light"}.css?v=2`, location.href).href;
+    const theme = () => new URL(`giscus-${dark.matches ? "dark" : "light"}.css?v=3`, location.href).href;
     let started = false;
     function start() {
       if (started) return; started = true;
@@ -187,7 +202,8 @@
     // 거기서 본인 댓글은 본인이, 모든 댓글은 저장소 주인이 수정·삭제할 수 있음.
     window.addEventListener("message", (e) => {
       if (e.origin !== "https://giscus.app" || !e.data || !e.data.giscus) return;
-      const d = e.data.giscus.discussion, a = $("cm-manage");
+      const d = e.data.giscus.discussion, a = $("cm-manage"), n = $("cm-count");
+      if (n) n.textContent = d ? String((d.totalCommentCount || 0) + (d.totalReplyCount || 0)) : "0";
       if (!a) return;
       if (d && /^https:\/\/github\.com\//.test(d.url || "")) { a.href = d.url; a.hidden = false; }
     });

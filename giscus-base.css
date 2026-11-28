@@ -32,6 +32,15 @@ main .gsc-reactions-popover {
 }
 main .gsc-emoji-button { border-radius: 8px; }
 
+/* ---- 배치 ----
+   사이트 쪽에 이미 "댓글" 제목(개수 포함)이 있으므로 giscus 머리줄은 숨기고,
+   공감은 댓글 아래로 내립니다. */
+main .gsc-main { flex-direction: column; }
+main .gsc-header { display: none !important; }
+main .gsc-comments { order: 1; }
+main .gsc-reactions { order: 2; margin: 20px 0 0 !important; padding-top: 18px; border-top: 1px solid var(--color-border-muted); }
+main .gsc-reactions .mt-2 { margin-top: 10px; }
+
 /* ---- 머리줄 ---- */
 main .gsc-header { padding-bottom: 12px; border-bottom: 0; }
 main .gsc-comments-count { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }

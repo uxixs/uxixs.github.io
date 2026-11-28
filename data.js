@@ -18,6 +18,9 @@
 //    subheading / subheading_en : 국문/영문 부제
 //    abstract / abstract_en     : 국문/영문 초록 (문단은 \n\n 으로 구분)
 //    keywords / keywords_en     : 국문/영문 주제어
+//    screenshots : (선택) 상세 페이지에 나오는 화면 캡처. images/ 폴더에 넣고 경로와 설명 적기
+//             screenshots: [{ src: "images/a-1.png", caption: "첫 화면" }, ...]
+//             image 를 비워 두면 첫 캡처가 목록 카드의 미리보기로도 쓰입니다.
 //  목차와 쪽수는 PDF에서 자동으로 읽어 옵니다.
 //  쓰지 않는 항목은 "" 로 두거나 아예 지우면 화면에 안 나옵니다.
 //  최신 연도가 위로 자동 정렬되고, 같은 해 안에서는 위에 적은 것이 먼저 나옵니다.
@@ -26,6 +29,14 @@
 window.SITE = {
   title: "uxixs",
   subtitle: "Works archive",
+
+  // 첫 화면 제목 아래 짧은 소개 (한두 문장). 끄려면 ""
+  intro: "",
+
+  // 소개 아래 링크. 끄려면 []
+  links: [
+    { label: "GitHub", url: "https://github.com/uxixs" },
+  ],
 
   // 상세 페이지 아래 댓글·공감 (giscus, GitHub Discussions 에 저장). 끄려면 comments: null
   comments: {
@@ -48,6 +59,11 @@ window.SITE = {
       abstract: "한국 주식 전 종목의 시세를 받아, 학습한 AI 모델로 다음 날 장중 상대 강도를 예측하는 Windows 데스크톱 앱입니다. Rust와 egui로 만들었고, 학습한 모델이 exe 안에 들어 있어 따로 설치할 것이 없습니다.\n\n화면은 오늘 예측, 모의 투자, 포트폴리오 백테스트(AI 모델 / 팩터+추세 전략), 모델 평가, 실행 기록 탭으로 나뉩니다. 위쪽의 [⟳ 시세 갱신 + 예측]을 누르면 전 종목 시세를 받아(몇 분) 예측을 만듭니다. 받은 시세와 모의 투자 기록은 exe 옆의 data\\ 폴더에 저장되므로, 폴더째 옮기면 기록도 함께 옮겨집니다.\n\n상장폐지 종목 시세와 DART 재무 데이터는 포함되어 있지 않아, 이 PC에서 받은 시세만으로 백테스트하면 상장폐지 종목이 빠져 결과가 실제와 다를 수 있습니다. 실제 주문은 나가지 않으며(모의 투자만), 투자 권유가 아닙니다.\n\n실행: Windows 10/11 64비트에서 exe를 원하는 폴더에 두고 더블클릭합니다. 서명하지 않은 개인 프로그램이라 \"Windows의 PC 보호\" 창이 뜨면 [추가 정보] → [실행]을 누르면 됩니다.",
       tags: ["Rust", "주식 예측", "백테스트", "모의 투자", "Windows"],
       files: [{ label: "v0.1.0 (.exe)", path: "projects/nextday-0.1.0.exe" }],
+      image: "",
+      screenshots: [
+        // { src: "images/nextday-predict.png", caption: "오늘 예측 탭" },
+        // { src: "images/nextday-backtest.png", caption: "포트폴리오 백테스트" },
+      ],
     },
     {
       id: "wikirace",
@@ -61,6 +77,11 @@ window.SITE = {
       abstract: "위키백과의 무작위 출발 문서에서 무작위 목표 문서까지, 본문의 문서 링크만 눌러 도착하는 시간 기록 게임입니다. 영어판과 한국어판을 지원하고, 역사·과학·스포츠·음악 등 주제를 골라 그 분야 안에서만 문서를 뽑을 수 있습니다. 시작 지점은 무작위 문서 또는 지금 열린 문서 중에서 고르며, 목표와 정확히 일치해야 하는 방식과 제목이 낱말 단위로 겹치면 인정하는 방식 중 채점 기준을 정할 수 있습니다.\n\n검색창, 문서 외 네임스페이스, 외부 링크는 잠기고, 뒤로 가기와 Ctrl+F는 허용합니다. 출발·목표 문서는 토막·동음이의·목록 문서를 걸러낸 뒤 링크 수와 최근 조회수로 고르며, 위키의 속도 제한에 걸리면 내장 문서 목록으로 대신합니다. 판이 끝나면 경로·시간·클릭 수가 기록으로 남습니다.\n\n설치: 압축을 푼 뒤 크롬에서 chrome://extensions 를 열고 개발자 모드를 켠 다음, \"압축해제된 확장 프로그램을 로드합니다\"로 manifest.json 이 들어 있는 폴더를 고르면 됩니다.",
       tags: ["Chrome 확장", "게임", "위키백과", "JavaScript"],
       files: [{ label: "v0.1.0 (.zip)", path: "projects/wikirace-0.1.0.zip" }],
+      image: "",
+      screenshots: [
+        // { src: "images/wikirace-start.png", caption: "주제와 채점 방식 고르기" },
+        // { src: "images/wikirace-result.png", caption: "도착 후 경로·시간 기록" },
+      ],
     },
     {
       id: "ai-distribution",

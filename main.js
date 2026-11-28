@@ -5,8 +5,8 @@
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const TYPES = {
-    paper:   { one: "Paper",   many: "Papers" },
-    project: { one: "Project", many: "Projects" },
+    paper:   { one: "논문",     many: "논문" },
+    project: { one: "프로젝트", many: "프로젝트" },
   };
   const label = (t, many) => (TYPES[t] ? TYPES[t][many ? "many" : "one"] : String(t || ""));
 
@@ -14,6 +14,7 @@
     paper: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 1.75H9L12.5 5.25v8.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75v-11a.75.75 0 0 1 .75-.75Z"/><path d="M9 2v3.25h3.25M6 8.5h4M6 11h4"/></svg>',
     project: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 4.75-3.25 3.25 3.25 3.25M10.5 4.75l3.25 3.25-3.25 3.25"/></svg>',
     other: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/></svg>',
+    chev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg>',
     arrow: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>',
     eye: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.25 8 3.25 14.5 8 14.5 8 12 12.75 8 12.75 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>',
     down: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M3 13.5h10"/></svg>',
@@ -38,6 +39,12 @@
   document.title = S.title || "Works";
   $("title").textContent = S.title || "Works";
   if (S.subtitle) $("subtitle").textContent = S.subtitle; else $("subtitle").remove();
+  if (S.intro) $("intro").textContent = S.intro; else $("intro").remove();
+  const siteLinks = (Array.isArray(S.links) ? S.links : []).filter((l) => l && l.url);
+  if (siteLinks.length) {
+    $("links").innerHTML = siteLinks.map((l) =>
+      `<li><a ${attrs(l.url)}>${esc(l.label || l.url)}${ICON.arrow}</a></li>`).join("");
+  } else $("links").remove();
   $("foot").textContent = `© ${new Date().getFullYear()} ${S.title || ""}`.trim();
 
   // files: [{label, path}] 또는 file: "경로" 둘 다 지원
@@ -46,9 +53,17 @@
     return w.file ? [{ label: "", path: w.file }] : [];
   }
 
+  // 목록 카드 미리보기: image, 없으면 첫 화면 캡처
+  function coverOf(w) {
+    if (w.image) return w.image;
+    const s = (Array.isArray(w.screenshots) ? w.screenshots : [])
+      .map((x) => (typeof x === "string" ? x : x && x.src)).find(Boolean);
+    return s || "";
+  }
+
   function renderFilters() {
     if (types.length < 2) { $("filters").hidden = true; return; }
-    const opts = [["all", "All", works.length],
+    const opts = [["all", "전체", works.length],
       ...types.map((t) => [t, label(t, true), works.filter((w) => w.type === t).length])];
     $("filters").innerHTML = opts.map(([k, text, n]) =>
       `<button type="button" data-f="${esc(k)}" aria-pressed="${k === filter}">${esc(text)}<span>${n}</span></button>`
@@ -59,16 +74,18 @@
     const paper = w.type === "paper";
     const files = filesOf(w);
     const links = [
-      w.link && [w.link, paper ? "Link" : "Demo"],
-      w.code && [w.code, "Code"],
+      w.link && [w.link, paper ? "링크" : "데모"],
+      w.code && [w.code, "코드"],
     ].filter(Boolean);
 
-    let first = true;
+    // 상세 페이지가 있으면 "자세히 보기"를 첫 버튼으로, 나머지는 보조 버튼으로
+    const detailBtn = w.id ? `<a class="btn primary" href="${detailUrl(w)}">자세히 보기${ICON.chev}</a>` : "";
+    let first = !w.id;
     const fileBtns = files.map((f, fi) => {
       const lang = f.label ? ` <span class="lang">${esc(f.label)}</span>` : "";
       const cls = first ? " primary" : ""; first = false;
       if (!isPdf(f.path)) {
-        return `<a class="btn${cls}" ${attrs(f.path)} download>${ICON.down}File${lang}</a>`;
+        return `<a class="btn${cls}" ${attrs(f.path)} download>${ICON.down}다운로드${lang}</a>`;
       }
       return `<span class="split">
         <button type="button" class="btn${cls}" data-view="${wi}:${fi}">${ICON.eye}읽기${lang}</button>
@@ -79,7 +96,7 @@
       const cls = first ? " primary" : ""; first = false;
       return `<a class="btn${cls}" ${attrs(h)}>${l}${ICON.arrow}</a>`;
     });
-    const acts = [...fileBtns, ...linkBtns];
+    const acts = [detailBtn, ...fileBtns, ...linkBtns].filter(Boolean);
 
     const tags = (Array.isArray(w.tags) ? w.tags : []).filter(Boolean);
     const icon = ICON[w.type] || ICON.other;
@@ -98,8 +115,9 @@
       thumbOpen = `a ${attrs(links[0][0])} tabindex="-1" aria-hidden="true"`;
     }
     const thumbClose = thumbOpen.split(" ")[0];
+    const cover = coverOf(w);
 
-    return `<article class="work${w.image ? " has-image" : ""}" data-type="${esc(w.type || "")}">
+    return `<article class="work${cover ? " has-image" : ""}" data-type="${esc(w.type || "")}">
       <div class="body">
         <p class="kind"><span class="glyph">${icon}</span>${esc(label(w.type))}${w.venue ? `<span class="venue">${esc(w.venue)}</span>` : ""}</p>
         <h3>${titleHtml}</h3>
@@ -110,7 +128,7 @@
           ${tags.length ? `<ul class="tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </div>` : ""}
       </div>
-      ${w.image ? `<${thumbOpen} class="thumb"><img src="${esc(w.image)}" alt="" loading="lazy"></${thumbClose}>` : ""}
+      ${cover ? `<${thumbOpen} class="thumb"><img src="${esc(cover)}" alt="" loading="lazy"></${thumbClose}>` : ""}
     </article>`;
   }
 
@@ -126,7 +144,7 @@
     });
     $("works").innerHTML = groups.map((g) =>
       `<section class="year">
-        <h2>${esc(g.year || "—")}${g.month ? ` <span class="mo">${g.month}</span>` : ""}</h2>
+        <h2>${esc(g.year || "—")}${g.month ? `<span class="mo">. ${g.month}</span>` : ""}</h2>
         <div class="items">${g.items.map((w) => item(w, works.indexOf(w))).join("")}</div>
       </section>`).join("");
     Tex.run($("works"));
