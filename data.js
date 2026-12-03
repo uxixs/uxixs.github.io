@@ -48,6 +48,27 @@ window.SITE = {
 
   works: [
     {
+      id: "border-width-permanent",
+      type: "paper",
+      title: "A Border Lower Bound for the Homogeneous ABP Width of the Permanent",
+      subheading: "",
+      subtitle: "",
+      subheading_en: "",
+      year: 2026,
+      month: 12,
+      venue: "Preprint",
+      description: "퍼머넌트를 계산하는 동차 ABP의 border 폭에 대해, 행렬식의 기약성과 곱 집합의 닫힘을 이용한 하한을 증명했습니다.",
+      abstract: "Let $\\underline w(f)$ denote the border width of homogeneous algebraic branching programs computing a form $f$: the least $w$ such that $f$ is a coefficientwise limit of polynomials $u^TM_1\\cdots M_{d-2}v$, where all entries are linear forms and all inner dimensions are at most $w$. We prove that $\\underline w(\\mathrm{Perm}_n)\\ge n+1$ for every $n\\ge4$. In particular $\\underline w(\\mathrm{Perm}_4)\\ge5$.\n\nThe proof first shows that the two outer layers of any approximating family converge to a single coordinate row. A mixed second derivative then turns the problem into a factorization $T^{(n)}=\\lim\\prod_{m=1}^{n-2}\\bar\\alpha_m$ of an explicit $n\\times n$ matrix of subpermanents. The contradiction comes from two facts: $\\det T^{(n)}$ is absolutely irreducible, and products of forms of fixed degrees constitute a closed set. We prove the irreducibility for all $n$ through a closed formula on a linear slice. The argument does not apply to the determinant, and it stops at width $n+1$; we explain both.\n\nThe bound exceeds the trivial bound $n$ by one. For large $n$ it is weaker than what follows from the recent $\\Omega(n^3)$ lower bound for border determinantal complexity. Its interest lies in small $n$ and in the shortness of the argument.",
+      abstract_en: "",
+      keywords: ["algebraic branching programs", "border complexity", "permanent", "geometric complexity theory"],
+      keywords_en: [],
+      tags: ["대수적 복잡도", "ABP", "퍼머넌트", "border 복잡도"],
+      files: [{"label": "English", "path": "papers/border-width-permanent-en.pdf"}],
+      link: "",
+      code: "",
+      image: ""
+    },
+    {
       id: "nextday",
       type: "project",
       title: "Nextday",
