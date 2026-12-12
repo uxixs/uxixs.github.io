@@ -48,6 +48,27 @@ window.SITE = {
 
   works: [
     {
+      id: "exact-abp-width-perm4",
+      type: "paper",
+      title: "The Exact Homogeneous Algebraic Branching Program Width of the 4×4 Permanent Is Six",
+      subheading: "",
+      subtitle: "",
+      subheading_en: "",
+      year: 2026,
+      month: 12,
+      venue: "",
+      description: "4×4 퍼머넌트를 계산하는 동차 ABP의 정확한 폭을 외곽 층 정규화와 핵 벡터 분석으로 결정하고 Lean 4로 형식화했습니다.",
+      abstract: "We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\\times4$ permanent over $\\mathbb{C}$: $w(\\mathrm{Perm}_4)=6$. The upper bound is Nisan's construction, whose middle layer is indexed by the $\\binom{4}{2}=6$ two-element subsets of the columns. For the lower bound we start from an arbitrary width-5 program and normalize its outer layers so that they match the Laplace expansion $\\mathrm{Perm}_4=r_1^{\\mathsf{T}}T\\,r_4$ along the first and fourth rows, where $T$ is a symmetric $4\\times4$ matrix of bilinear forms with $\\det T=-4F_8$. If the two remaining outer linear forms $\\ell_0,\\mu_0$ are linearly dependent, then $T$ or its restriction to a hyperplane factors through width 5, and we show that no such factorization exists. If they are independent, we find orthogonal kernel vectors of the two middle factors on the 6-space $\\{\\ell_0=\\mu_0=0\\}$; this forces $F_8$ to vanish there, which happens only on sixteen coordinate subspaces, and on each of them a direct analysis rules out this configuration. Every step is formalized in Lean 4 with Mathlib, with no $\\texttt{sorry}$ and only the standard axioms.",
+      abstract_en: "",
+      keywords: [],
+      keywords_en: [],
+      tags: ["대수적 복잡도", "ABP", "퍼머넌트", "Lean 4"],
+      files: [{"label": "English", "path": "papers/exact-abp-width-perm4-en.pdf"}],
+      link: "",
+      code: "https://github.com/uxixs/Perm4",
+      image: ""
+    },
+    {
       id: "border-width-permanent",
       type: "paper",
       title: "A Border Lower Bound for the Homogeneous ABP Width of the Permanent",
