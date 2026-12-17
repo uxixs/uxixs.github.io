@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})"></script>
+<title>The exact homogeneous algebraic branching program width of the 4x4 permanent is six</title>
+<meta name="citation_title" content="The exact homogeneous algebraic branching program width of the 4x4 permanent is six">
+<meta name="citation_author" content="Kyuhwan Jeong">
+<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_online_date" content="2026/12">
+<meta name="citation_doi" content="10.5281/zenodo.25119056">
+<meta name="citation_keywords" content="algebraic branching programs">
+<meta name="citation_keywords" content="permanent">
+<meta name="citation_keywords" content="algebraic complexity theory">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25119056/files/2612.03875v3.pdf?download=1">
+<meta name="citation_abstract_html_url" content="https://uxixs.github.io/research/exact-abp-width-perm4/">
+<meta name="description" content="We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\times4$ permanent over $\mathbb{C}$: $w(\mathrm{Perm}_4)=6$. The upper bound is Nisan&#x27;s construction, whose middle layer is indexed by the $\binom{4}{2}=6$ two-element subsets of the columns. For the l">
+<link rel="canonical" href="https://uxixs.github.io/research/exact-abp-width-perm4/">
+<style>body{margin:0;background:#fff;color:#000;font:16px/1.5 "Times New Roman",Times,serif}
+a{color:#00e}a:visited{color:#551a8b}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.bar{border-bottom:1px solid #999;padding:6px 0;font-size:15px}
+.bar .wrap{display:flex;justify-content:space-between}
+.bar .home{color:#000;font-weight:bold;text-decoration:none}
+.bar nav a{margin-left:14px}
+.hero{padding:18px 0 4px}
+.eyebrow{display:none}
+.hero h1{font-size:28px;margin:0 0 6px}
+.hero p{margin:0}
+.sec{font-size:20px;font-weight:bold;border-bottom:1px solid #999;margin:24px 0 8px;padding-bottom:2px}
+.paper-card{display:block;color:#000;text-decoration:none;padding:8px 0 12px;border-bottom:1px dotted #bbb}
+.paper-card .t{font-weight:bold;color:#00e;text-decoration:underline;margin:0}
+.paper-card .a{margin:2px 0 0}
+.paper-card .x{margin:4px 0 0;font-size:15px;color:#333;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:14px;color:#555;margin-top:4px}
+.meta span+span::before{content:" | "}
+.head{padding:18px 0 0}
+.head .eyebrow{display:block;font-size:14px;color:#555;margin:0 0 6px}
+.head h1{font-size:26px;line-height:1.25;margin:0}
+.authors{font-size:18px;margin:10px 0 0}
+.inst{margin:0;color:#555}
+.actions{margin:12px 0 4px}
+.btn{margin-right:10px;font-size:16px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;color:#00e;text-decoration:underline}
+.btn::before{content:"[";color:#000}.btn::after{content:"]";color:#000}
+.card{margin-top:22px}
+.card h2{font-size:20px;border-bottom:1px solid #999;margin:0 0 8px;padding-bottom:2px}
+.abstract p{margin:0 0 .8em}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin:0}
+dl.facts dt{font-weight:bold}dl.facts dd{margin:0;word-break:break-word}
+.kw{margin-top:8px;font-size:15px}.kw::before{content:"Keywords: ";font-weight:bold}
+.kw span+span::before{content:", "}
+.cite-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #999;margin-bottom:8px}
+.cite-h h2{border:0;margin:0;padding:0}
+.copy{font-size:14px}
+pre{font:13px/1.45 "Courier New",Courier,monospace;background:#f4f4f4;border:1px solid #ccc;padding:8px;margin:0;overflow-x:auto}
+footer{max-width:748px;margin-left:auto;margin-right:auto;padding-left:0;border-top:1px solid #999;margin-top:30px;padding:8px 16px 40px;font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a class="home" href="https://uxixs.github.io/research/">Kyuhwan Jeong</a><nav><a href="https://uxixs.github.io/research/">Papers</a><a href="https://uxixs.github.io/">Projects</a></nav></div></div>
+<main class="wrap">
+<header class="head">
+<p class="eyebrow">Preprint &middot; December 2026</p>
+<h1>The exact homogeneous algebraic branching program width of the 4x4 permanent is six</h1>
+<p class="authors">Kyuhwan Jeong</p>
+<div class="actions"><a class="btn primary" href="https://zenodo.org/records/25119056/files/2612.03875v3.pdf?download=1">PDF</a><a class="btn" href="https://doi.org/10.5281/zenodo.25119056">DOI</a><a class="btn" href="https://github.com/uxixs/Perm4">Lean 4 code</a><a class="btn" href="#cite">Cite</a></div>
+</header>
+<section class="card abstract"><h2>Abstract</h2><p>We determine the exact homogeneous (layered, length-4) algebraic branching program width of the $4\times4$ permanent over $\mathbb{C}$: $w(\mathrm{Perm}_4)=6$. The upper bound is Nisan&#x27;s construction, whose middle layer is indexed by the $\binom{4}{2}=6$ two-element subsets of the columns. For the lower bound we start from an arbitrary width-5 program and normalize its outer layers so that they match the Laplace expansion $\mathrm{Perm}_4=r_1^{\mathsf{T}}T\,r_4$ along the first and fourth rows, where $T$ is a symmetric $4\times4$ matrix of bilinear forms with $\det T=-4F_8$. If the two remaining outer linear forms $\ell_0,\mu_0$ are linearly dependent, then $T$ or its restriction to a hyperplane factors through width 5, and we show that no such factorization exists. If they are independent, we find orthogonal kernel vectors of the two middle factors on the 6-space $\{\ell_0=\mu_0=0\}$; this forces $F_8$ to vanish there, which happens only on sixteen coordinate subspaces, and on each of them a direct analysis rules out this configuration. Every step is formalized in Lean 4 with Mathlib, with no $\texttt{sorry}$ and only the standard axioms.</p><div class="kw" ><span>algebraic branching programs</span><span>permanent</span><span>algebraic complexity theory</span></div></section>
+<section class="card"><h2>Details</h2><dl class="facts"><dt>Published</dt><dd>December 2026</dd><dt>Type</dt><dd>Preprint</dd><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25119056">10.5281/zenodo.25119056</a></dd><dt>Code</dt><dd><a href="https://github.com/uxixs/Perm4">github.com/uxixs/Perm4</a></dd><dt>License</dt><dd>CC BY 4.0</dd></dl></section>
+<section class="card" id="cite"><div class="cite-h"><h2>BibTeX</h2><button class="btn copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{this.textContent='Copied'})">Copy</button></div><pre id="bib">@misc{jeong2026exact,
+  author    = {Kyuhwan Jeong},
+  title     = {The exact homogeneous algebraic branching program width of the 4x4 permanent is six},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25119056},
+  url       = {https://uxixs.github.io/research/exact-abp-width-perm4/}
+}</pre></section>
+</main>
+<footer>&copy; 2026 Kyuhwan Jeong</footer>
+</body>
+</html>
