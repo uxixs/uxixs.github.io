@@ -64,7 +64,7 @@ window.SITE = {
       keywords_en: [],
       tags: ["대수적 복잡도", "ABP", "퍼머넌트", "Lean 4"],
       files: [{"label": "English", "path": "papers/exact-abp-width-perm4-en.pdf"}],
-      link: "",
+      link: "https://uxixs.github.io/research/exact-abp-width-perm4/",
       code: "https://github.com/uxixs/Perm4",
       image: ""
     },
@@ -85,7 +85,7 @@ window.SITE = {
       keywords_en: [],
       tags: ["대수적 복잡도", "ABP", "퍼머넌트", "border 복잡도"],
       files: [{"label": "English", "path": "papers/border-width-permanent-en.pdf"}],
-      link: "",
+      link: "https://uxixs.github.io/research/border-width-permanent/",
       code: "",
       image: ""
     },
